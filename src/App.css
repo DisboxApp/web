@@ -1,5 +1,3 @@
-@import url('https://fonts.cdnfonts.com/css/whitney-2');
-
 .font {
   font-family: 'Whitney', sans-serif;
 }
@@ -9,57 +7,140 @@
   font-family: 'Whitney', sans-serif;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
 .App-header {
   background-color: #FFFFFF;
   display: flex;
   flex-direction: column;
   align-items: center;
-  /* justify-content: center; */
   font-size: calc(10px + 2vmin);
   color: white;
 }
 
-.App-link {
-  color: #61dafb;
-}
-
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.no-width {
-  width: 0 !important;
-  min-width: 0 !important;
+/* Hides content visually but keeps it in the accessibility tree. */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
   padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
 }
 
-.extra-width {
-  width: 500px !important;
-  max-width: 500px !important;
+/* File manager: the grid takes the space left by the toolbars, at every screen size. */
+.app-layout {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
 }
 
-.no-seperator .MuiDataGrid-columnSeparator--sideRight {
-  display: none !important;
+.file-manager {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.file-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.file-grid {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  border-radius: 4px;
+}
+
+.file-grid.drop-active {
+  outline: 2px dashed #1976d2;
+  outline-offset: -2px;
+}
+
+.theme-row {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Breadcrumbs: an ordered list of folders, laid out on one line and wrapping on small screens. */
+.path-parts ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .icon-cell {
-  min-width: 30px !important;
-  width: 30px !important;
-  justify-content: center !important;
+  justify-content: center;
+}
+
+/* Landing, setup and shared-file pages scale their headings down on small screens. */
+.page-panel {
+  background-color: #FCFCFC;
+  width: min(66%, 100%);
+  min-height: 90vh;
+  padding-inline: 1rem;
+}
+
+.display-title {
+  font-size: clamp(3rem, 10vw, 6rem);
+}
+
+.display-subtitle {
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.home-cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  text-align: left;
+  background-color: #FFFFFF;
+  width: 100%;
+}
+
+/* Cards shrink to share one row on desktop (as before) and wrap on narrow screens. */
+.home-cards .card {
+  flex: 0 1 18rem;
+  min-width: min(14rem, 100%);
+}
+
+.home-actions .btn {
+  font-size: clamp(1.5rem, 5vw, 2.5rem);
+}
+
+@media (max-width: 700px) {
+  .page-panel {
+    width: 100%;
+  }
+}
+
+/* Setup form: errors are shown only after the user has interacted with the field. */
+.field-error {
+  display: none;
+  color: #b02a37;
+  font-size: 1.1rem;
+  margin-top: 0.5rem;
+}
+
+.form-control:user-invalid {
+  border-color: #b02a37;
+}
+
+.form-control:user-invalid ~ .field-error {
+  display: block;
+}
+
+.framed-notice {
+  justify-content: center;
+  min-height: 100vh;
+  color: black;
+  padding: 1rem;
 }

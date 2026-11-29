@@ -1,7 +1,6 @@
 import FormControlLabel from '@mui/material/FormControlLabel';
 import { styled } from '@mui/material/styles';
 import Switch from '@mui/material/Switch';
-import * as React from 'react';
 
 const ThemeSwitchStyle = styled(Switch)(({ theme }) => ({
   width: 62,
@@ -53,7 +52,8 @@ const ThemeSwitchStyle = styled(Switch)(({ theme }) => ({
 function ThemeSwitch(props) {
     return <div>
         <FormControlLabel
-        control={<ThemeSwitchStyle sx={{ m: 1 }} checked={props.theme} onChange={(event) => props.setTheme(event.target.checked)} />}
+        control={<ThemeSwitchStyle sx={{ m: 1 }} checked={props.theme} onChange={() => props.setTheme()}
+          slotProps={{ input: { role: 'switch', 'aria-label': 'Dark theme' } }} />}
         label="Theme"
       />
     </div>
