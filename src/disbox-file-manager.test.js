@@ -85,6 +85,16 @@ describe('DisboxFileManager', () => {
         expect(manager.getFile('/a-b').id).toBe(1);
     });
 
+    test('legacy rows without a name are listed under the "null" key the server gives them', async () => {
+        const { manager, api } = await managerWith([row(1, null, null)]);
+        const [item] = [...manager.walk('')];
+        expect(item.name).toBeNull();
+        // Code that needs a string name (search, labels) uses the key, as the original client did.
+        expect(item.pathParts).toEqual(['null']);
+        await manager.renameFile(item.pathParts, 'named.txt');
+        expect(api.calls).toContainEqual(['update', 1, expect.objectContaining({ name: 'named.txt' })]);
+    });
+
     test('rename only replaces the last path segment', async () => {
         const { manager } = await managerWith([row(1, null, 'x', 'directory'), row(2, 1, 'x')]);
         const renamed = await manager.renameFile('/x/x', 'y');

@@ -14,8 +14,10 @@ function buildIndex(manager) {
         }
         byPath.set(item.path, item);
         options.push(item.path);
-        if (item.type !== 'directory' && item.name.includes('.')) {
-            const extension = item.name.split('.').pop().toLowerCase();
+        // The key an item is stored under is always a string; legacy rows can have a null `name`.
+        const name = item.pathParts.at(-1);
+        if (item.type !== 'directory' && name.includes('.')) {
+            const extension = name.split('.').pop().toLowerCase();
             byExtension.set(extension, [...(byExtension.get(extension) ?? []), item.path]);
         }
     }
