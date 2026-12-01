@@ -1,6 +1,8 @@
 {
-  "short_name": "React App",
-  "name": "Create React App Sample",
+  "id": "/web/",
+  "short_name": "Disbox",
+  "name": "Disbox",
+  "description": "Free, fast, unlimited cloud storage.",
   "icons": [
     {
       "src": "favicon.ico",
@@ -19,7 +21,8 @@
     }
   ],
   "start_url": ".",
+  "scope": ".",
   "display": "standalone",
-  "theme_color": "#000000",
+  "theme_color": "#212529",
   "background_color": "#ffffff"
 }
