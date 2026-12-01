@@ -47,8 +47,8 @@ function NavigationBar() {
                         <Nav.Link as={NavLink} to="/setup">Setup</Nav.Link>
                     </Nav>
                     <Nav>
-                        <Nav.Link href="https://github.com/DisboxApp/web" target="_blank" rel="noopener noreferrer">Source code</Nav.Link>
-                        <Nav.Link href={`$"https://github.com/DisboxApp/web/issues"`} target="_blank" rel="noopener noreferrer">Report problems</Nav.Link>
+                        <Nav.Link href={SOURCE_CODE_URL} target="_blank" rel="noopener noreferrer">Source code</Nav.Link>
+                        <Nav.Link href={`${SOURCE_CODE_URL}/issues`} target="_blank" rel="noopener noreferrer">Report problems</Nav.Link>
                         {signedIn && <SignOut />}
                     </Nav>
                 </Navbar.Collapse>
